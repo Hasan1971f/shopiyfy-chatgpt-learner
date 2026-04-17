@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Cart System</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        h2{
+            text-align: center;
+            margin: 0 auto;
+            padding: 20px;
+            background: red;
+        }
+        button{
+            margin: 0 auto;
+            text-align: center;
+            padding: 10px;
+            background: green;
+        }
+        span{
+            padding: 14px;
+            background: whitesmoke;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Price: 500 ৳</h2>
+
+    <button onclick="decrease()">-</button>
+    <span id="qty">0</span>
+    <button onclick="increase()">+</button>
+
+    <h3>Total: <span id="total">0</span> ৳</h3>
+
+    <button onclick="reset()">Reset</button>
+
+    <script>
+        let price = 500
+        let qty = parseInt(localStorage.getItem("qty")) || 0
+
+        update()
+
+        function increase() {
+            qty++
+            save()
+            update()
+        }
+
+        function decrease() {
+            if (qty > 0) {
+                qty--
+                save()
+                update()
+            }
+        }
+
+        function update() {
+            let total = qty * price
+
+            document.getElementById("qty").innerText = qty
+            document.getElementById("total").innerText = total
+        }
+
+        function save() {
+            localStorage.setItem("qty", qty)
+        }
+
+        function reset() {
+            qty++
+            localStorage.removeItem("qty")
+            update()
+        }
+
+        function reset(){
+            qty++
+            localStorage.getItem("qty")
+            update()
+        }
+    </script>
+
+</body>
+</html>
